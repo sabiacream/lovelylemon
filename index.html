@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lovely Lemon Cleaning Co.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --cream:     #fdf6e9;
+  --cream2:    #f5ecd7;
+  --lemon:     #f7c948;
+  --lemon-lt:  #fdeea0;
+  --lemon-dk:  #c9960a;
+  --brown:     #3b2810;
+  --brown-md:  #6b4423;
+  --brown-lt:  #9b6840;
+  --sage:      #7a9975;
+  --white:     #fffdf7;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:500;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 18px 56px;
+  background: rgba(253,246,233,0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(59,40,16,0.07);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nav-logo img {
+  height: 42px;
+  width: auto;
+  max-width: 180px;
+  display: block;
+  object-fit: contain;
+}
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brown);
+  letter-spacing: 0.01em;
+}
+.logo-text span { color: var(--lemon-dk); }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brown-md);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--lemon-dk); }
+.nav-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--brown);
+  color: var(--lemon);
+  border: none;
+  padding: 11px 26px;
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-btn:hover { background: var(--brown-md); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Left: text */
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 64px 80px 72px;
+  background: var(--cream);
+  position: relative;
+}
+
+/* Subtle hand-drawn underline SVG behind heading */
+.hero-text::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--lemon), transparent);
+  opacity: 0.4;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lemon-dk);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: up 0.6s 0.1s ease forwards;
+}
+.hero-kicker::before { content: ''; width:28px; height:1.5px; background:var(--lemon-dk); display:block; }
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 4.5vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--brown);
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: up 0.7s 0.2s ease forwards;
+}
+.hero-h1 em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--lemon-dk);
+}
+
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--brown-lt);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: up 0.7s 0.28s ease forwards;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--brown-md);
+  max-width: 420px;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: up 0.7s 0.36s ease forwards;
+}
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0;
+  animation: up 0.7s 0.44s ease forwards;
+}
+.btn-fill {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--brown); color: var(--lemon);
+  padding: 15px 36px; border-radius: 100px;
+  text-decoration: none; display: inline-block;
+  border: 2px solid var(--brown);
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-fill:hover { background: var(--brown-md); border-color: var(--brown-md); transform: translateY(-2px); }
+
+.btn-outline {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.85rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  background: transparent; color: var(--brown);
+  padding: 15px 36px; border-radius: 100px;
+  text-decoration: none; display: inline-block;
+  border: 2px solid rgba(59,40,16,0.25);
+  transition: border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-outline:hover { border-color: var(--brown); color: var(--brown); transform: translateY(-2px); }
+
+/* little trust badges */
+.hero-trust {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  margin-top: 36px;
+  opacity: 0;
+  animation: up 0.7s 0.52s ease forwards;
+}
+.trust-badge {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.78rem; color: var(--brown-lt);
+}
+.trust-badge span { font-size: 1rem; }
+
+/* Right: logo floater */
+.hero-visual {
+  background: var(--lemon-lt);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Diagonal stripes — subtle */
+.hero-visual::before {
+  content: '';
+  position: absolute; inset:-100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 30px,
+    rgba(247,201,72,0.18) 30px,
+    rgba(247,201,72,0.18) 32px
+  );
+}
+
+/* Spinning SVG ring */
+.spin-ring {
+  position: absolute;
+  width: 400px; height: 400px;
+  animation: spin 30s linear infinite;
+  opacity: 0.65;
+  pointer-events: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.logo-floater {
+  position: relative; z-index: 2;
+  animation: float 5s ease-in-out infinite;
+}
+.logo-floater img {
+  width: min(320px, 85vw);
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 50px rgba(59,40,16,0.18));
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-18px); }
+}
+
+/* stamp badge */
+.stamp {
+  position: absolute;
+  bottom: 40px; left: 40px;
+  z-index: 3;
+  background: var(--brown);
+  color: var(--lemon);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  text-align: center;
+  padding: 14px 18px;
+  border-radius: 4px;
+  transform: rotate(3deg);
+  box-shadow: 3px 3px 0 var(--lemon-dk);
+}
+
+/* ── TICKER ── */
+.ticker-wrap {
+  background: var(--lemon);
+  overflow: hidden;
+  padding: 12px 0;
+  border-top: 2px solid var(--lemon-dk);
+  border-bottom: 2px solid var(--lemon-dk);
+}
+.ticker-inner {
+  display: flex;
+  animation: ticker 20s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brown);
+  padding: 0 32px;
+  flex-shrink: 0;
+}
+.ticker-dot { color: var(--brown-md); opacity: 0.5; padding: 0 8px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── SHARED SECTION STYLES ── */
+.section-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lemon-dk);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.section-kicker::before { content:''; width:24px; height:1.5px; background:var(--lemon-dk); display:block; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--brown);
+  margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--brown-lt); }
+
+.section-body {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--brown-md);
+  max-width: 500px;
+}
+
+/* ── SERVICES ── */
+.services {
+  padding: 110px 72px;
+  background: var(--white);
+}
+.services-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: end;
+  margin-bottom: 72px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.svc-card {
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 36px 28px;
+  border: 1.5px solid rgba(59,40,16,0.07);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  cursor: default;
+}
+.svc-card::after {
+  content: '';
+  position: absolute; bottom:0; left:0; right:0; height:3px;
+  background: var(--lemon);
+  transform: scaleX(0); transform-origin:left;
+  transition: transform 0.3s;
+}
+.svc-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(59,40,16,0.08); border-color: rgba(59,40,16,0.13); }
+.svc-card:hover::after { transform: scaleX(1); }
+
+.svc-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 18px;
+}
+.svc-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+.svc-desc {
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--brown-md);
+}
+
+/* ── ABOUT / WHY ── */
+.about {
+  padding: 110px 72px;
+  background: var(--cream2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+}
+.about-lemon-box {
+  background: var(--lemon-lt);
+  border-radius: 20px;
+  aspect-ratio: 4/3;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 7rem;
+  animation: float 4s ease-in-out infinite;
+  border: 2px solid rgba(247,201,72,0.4);
+}
+.about-pill {
+  position: absolute;
+  bottom: -18px; right: -18px;
+  background: var(--brown);
+  color: var(--lemon);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  padding: 18px 24px;
+  border-radius: 14px;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 8px 24px rgba(59,40,16,0.18);
+}
+.about-pill small { font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: 400; display:block; opacity:0.65; letter-spacing:0.1em; text-transform:uppercase; }
+
+.features { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+.feature {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 20px;
+  background: var(--white);
+  border-radius: 12px;
+  border: 1.5px solid rgba(59,40,16,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.feature:hover { transform: translateX(4px); box-shadow: 0 6px 20px rgba(59,40,16,0.07); }
+.feature-icon {
+  width: 44px; height: 44px; flex-shrink:0;
+  background: var(--lemon-lt);
+  border-radius: 10px;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 1.2rem;
+}
+.feature-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--brown); margin-bottom:4px; }
+.feature-desc { font-size:0.85rem; font-weight:300; line-height:1.65; color:var(--brown-md); }
+
+/* ── PROCESS ── */
+.process {
+  padding: 110px 72px;
+  background: var(--brown);
+  text-align: center;
+}
+.process .section-kicker { justify-content:center; color: rgba(247,201,72,0.75); }
+.process .section-kicker::before { background: rgba(247,201,72,0.4); }
+.process .section-title { color: var(--cream); margin: 0 auto 14px; }
+.process .section-title em { color: var(--lemon); }
+.process .section-body { color: rgba(253,246,233,0.6); margin: 0 auto 64px; text-align:center; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 36px; left: 10%; right: 10%; height: 1px;
+  background: rgba(247,201,72,0.2);
+}
+.step { padding: 0 20px; }
+.step-circle {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(247,201,72,0.12);
+  border: 1.5px solid rgba(247,201,72,0.3);
+  display: flex; align-items:center; justify-content:center;
+  margin: 0 auto 24px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--lemon);
+  position: relative; z-index:1;
+  transition: background 0.25s;
+}
+.step:hover .step-circle { background: var(--lemon); color: var(--brown); }
+.step-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.step-desc { font-size: 0.85rem; font-weight: 300; line-height: 1.65; color: rgba(253,246,233,0.55); }
+
+/* ── TESTIMONIALS ── */
+.testimonials {
+  padding: 110px 72px;
+  background: var(--cream);
+}
+.test-top {
+  display: flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom: 56px;
+}
+.test-stars-summary {
+  font-size: 0.88rem; color: var(--brown-lt);
+  display: flex; align-items:center; gap: 8px;
+}
+.stars-row { color: var(--lemon-dk); letter-spacing: 2px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.tcard {
+  padding: 36px 32px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(59,40,16,0.08);
+  position: relative;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tcard:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(59,40,16,0.1); }
+.tcard:nth-child(1) { background: var(--brown); }
+.tcard:nth-child(2) { background: var(--white); }
+.tcard:nth-child(3) { background: var(--lemon-lt); }
+
+.tcard-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  line-height: 0.8;
+  margin-bottom: 8px;
+  display: block;
+}
+.tcard:nth-child(1) .tcard-quote { color: rgba(247,201,72,0.2); }
+.tcard:nth-child(2) .tcard-quote { color: rgba(59,40,16,0.1); }
+.tcard:nth-child(3) .tcard-quote { color: rgba(59,40,16,0.12); }
+
+.tcard-stars { font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 14px; }
+.tcard:nth-child(1) .tcard-stars { color: var(--lemon); }
+.tcard:nth-child(2) .tcard-stars, .tcard:nth-child(3) .tcard-stars { color: var(--lemon-dk); }
+
+.tcard-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+.tcard:nth-child(1) .tcard-text { color: rgba(253,246,233,0.82); }
+.tcard:nth-child(2) .tcard-text { color: var(--brown-md); }
+.tcard:nth-child(3) .tcard-text { color: var(--brown); }
+
+.tcard-name { font-size: 0.88rem; font-weight: 600; letter-spacing: 0.06em; }
+.tcard:nth-child(1) .tcard-name { color: var(--lemon); }
+.tcard:nth-child(2) .tcard-name, .tcard:nth-child(3) .tcard-name { color: var(--brown); }
+.tcard-role { font-size: 0.75rem; font-weight: 300; opacity: 0.55; margin-top: 3px; }
+.tcard:nth-child(1) .tcard-role { color: var(--cream); }
+.tcard:nth-child(2) .tcard-role, .tcard:nth-child(3) .tcard-role { color: var(--brown-md); }
+
+/* ── PRICING ── */
+.pricing {
+  padding: 110px 72px;
+  background: var(--cream2);
+  text-align: center;
+}
+.pricing .section-body { margin: 0 auto 64px; text-align:center; }
+
+.price-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.pcard {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 44px 36px;
+  border: 1.5px solid rgba(59,40,16,0.08);
+  text-align: left;
+  position: relative;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.pcard:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(59,40,16,0.1); }
+.pcard.star {
+  background: var(--brown);
+  border-color: var(--lemon-dk);
+  transform: scale(1.03);
+}
+.pcard.star:hover { transform: scale(1.03) translateY(-6px); }
+.pop-label {
+  position: absolute; top:-13px; left:50%; transform: translateX(-50%);
+  background: var(--lemon);
+  color: var(--brown);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.pcard-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--brown);
+  margin-bottom: 4px;
+}
+.pcard.star .pcard-name { color: var(--lemon); }
+
+.pcard-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.4rem; font-weight: 900; line-height: 1;
+  color: var(--lemon-dk);
+  margin: 18px 0 6px;
+}
+.pcard.star .pcard-price { color: var(--lemon); }
+
+.pcard-per { font-size: 0.8rem; font-weight: 300; color: var(--brown-lt); margin-bottom: 28px; }
+.pcard.star .pcard-per { color: rgba(253,246,233,0.5); }
+
+.pcard-hr { height: 1px; background: rgba(59,40,16,0.08); margin-bottom: 24px; }
+.pcard.star .pcard-hr { background: rgba(253,246,233,0.1); }
+
+.pcard-feat {
+  font-size: 0.88rem; font-weight: 300; line-height: 1.5;
+  color: var(--brown-md);
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(59,40,16,0.08);
+  display: flex; align-items:center; gap: 10px;
+}
+.pcard.star .pcard-feat { color: rgba(253,246,233,0.65); border-color: rgba(253,246,233,0.08); }
+.pcard-feat::before { content:'✓'; color: var(--sage); font-weight:700; flex-shrink:0; font-size:0.8rem; }
+.pcard.star .pcard-feat::before { color: var(--lemon); }
+
+.pcard-cta {
+  display: block; margin-top: 28px; text-align: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 14px 24px;
+  border-radius: 100px;
+  text-decoration: none;
+  background: transparent;
+  color: var(--brown);
+  border: 2px solid rgba(59,40,16,0.2);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pcard-cta:hover { background: var(--brown); color: var(--lemon); border-color: var(--brown); }
+.pcard.star .pcard-cta { background: var(--lemon); color: var(--brown); border-color: var(--lemon); }
+.pcard.star .pcard-cta:hover { background: #fdeea0; }
+
+/* ── CONTACT ── */
+.contact {
+  padding: 110px 72px;
+  background: var(--white);
+}
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.contact-details { display:flex; flex-direction:column; gap:18px; margin-top:36px; }
+.cdetail {
+  display: flex; gap: 14px; align-items:flex-start;
+}
+.cdetail-chip {
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--lemon-lt);
+  color: var(--lemon-dk);
+  padding: 5px 12px; border-radius: 100px;
+  white-space: nowrap; margin-top:2px;
+}
+.cdetail-val { font-size: 0.95rem; font-weight: 400; color: var(--brown); }
+.cdetail-val small { display:block; font-size:0.78rem; color:var(--brown-lt); font-weight:300; }
+
+/* Form */
+.form { display:flex; flex-direction:column; gap:18px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fg { display:flex; flex-direction:column; gap:7px; }
+.fg label { font-size:0.72rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--brown-lt); }
+.fg input, .fg select, .fg textarea {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.95rem;
+  color: var(--brown);
+  background: var(--cream);
+  border: 1.5px solid rgba(59,40,16,0.13);
+  border-radius: 10px;
+  padding: 13px 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: var(--lemon-dk);
+  box-shadow: 0 0 0 3px rgba(247,201,72,0.15);
+}
+.fg textarea { height: 120px; resize: none; }
+.form-submit {
+  font-family:'Jost',sans-serif; font-size:0.88rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase;
+  background:var(--brown); color:var(--lemon);
+  border:none; padding:16px 44px; border-radius:100px;
+  cursor:pointer; align-self:flex-start; margin-top:6px;
+  transition: background 0.2s, transform 0.15s;
+}
+.form-submit:hover { background:var(--brown-md); transform:translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--brown);
+  padding: 64px 72px 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(253,246,233,0.08);
+  margin-bottom: 32px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--cream); margin-bottom: 14px;
+}
+.footer-brand span { color: var(--lemon); }
+.footer-blurb { font-size:0.88rem; font-weight:300; line-height:1.75; color:rgba(253,246,233,0.45); max-width:280px; margin-bottom:22px; }
+.fsocials { display:flex; gap:10px; }
+.fsoc {
+  font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:rgba(253,246,233,0.45); text-decoration:none;
+  border:1px solid rgba(253,246,233,0.12); padding:8px 13px; border-radius:8px;
+  transition: border-color 0.2s, color 0.2s;
+}
+.fsoc:hover { border-color:var(--lemon); color:var(--lemon); }
+
+.fcol-title { font-size:0.72rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:rgba(247,201,72,0.6); margin-bottom:20px; }
+.flinks { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.flinks a { font-size:0.9rem; font-weight:300; color:rgba(253,246,233,0.45); text-decoration:none; transition:color 0.2s; }
+.flinks a:hover { color:var(--lemon); }
+
+.footer-bottom {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  font-size:0.78rem;
+}
+.footer-copy { color:rgba(253,246,233,0.2); }
+.footer-zest { font-family:'Playfair Display',serif; font-style:italic; color:rgba(247,201,72,0.45); }
+.footer-zest span { color:var(--lemon); }
+
+.hero-sub sup, .tm { font-size: 0.5em; vertical-align: super; opacity: 0.6; font-family: 'Jost', sans-serif; font-weight: 400; letter-spacing: 0; }
+
+@keyframes up {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.sr { opacity:0; transform:translateY(28px); transition:opacity 0.65s ease, transform 0.65s ease; }
+.sr.in { opacity:1; transform:none; }
+.d1 { transition-delay:0.1s; } .d2 { transition-delay:0.2s; }
+.d3 { transition-delay:0.3s; } .d4 { transition-delay:0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:920px) {
+  nav { padding:16px 24px; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; }
+  .hero-text { padding:100px 32px 60px; }
+  .hero-visual { min-height:60vw; }
+  .logo-floater img { width: min(220px, 70vw); max-width: 100%; height: auto; }
+  .spin-ring { width:260px; height:260px; }
+  .stamp { bottom:24px; right:24px; }
+  .services, .about, .process, .testimonials, .pricing, .contact { padding:80px 28px; }
+  .services-top, .about { grid-template-columns:1fr; }
+  .about-visual { display:none; }
+  .services-grid, .cards, .price-cards { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr 1fr; gap:40px; }
+  .steps::before { display:none; }
+  .contact-inner { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+  footer { padding:48px 24px 28px; }
+  .footer-grid { grid-template-columns:1fr; gap:36px; }
+  .test-top { flex-direction:column; align-items:flex-start; gap:12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo" aria-label="The Lovely Lemon Cleaning Co. - Home">
+    <img src="LovelyLemon (2).png" alt="The Lovely Lemon Cleaning Co.">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Book a Clean</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <!-- left — floating logo section -->
+  <div class="hero-visual">
+    <svg class="spin-ring" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="c" d="M 200,200 m -155,0 a 155,155 0 1,1 310,0 a 155,155 0 1,1 -310,0"/>
+      </defs>
+      <text font-family="'Jost',sans-serif" font-size="13.5" fill="rgba(59,40,16,0.22)" letter-spacing="10" font-weight="600">
+        <textPath href="#c">✦  ECO FRIENDLY  ✦  LOCALLY OWNED  ✦  SATISFACTION GUARANTEED  ✦  TRUSTED &amp; INSURED  ✦  </textPath>
+      </text>
+    </svg>
+    <div class="logo-floater">
+      <img src="LovelyLemon (2).png" alt="The Lovely Lemon Cleaning Co.">
+    </div>
+    <div class="stamp">100%<br>Satisfaction<br>Guaranteed</div>
+  </div>
+
+  <!-- right — text -->
+  <div class="hero-text">
+    <div class="hero-kicker">Locally Owned · Fully Insured</div>
+    <h1 class="hero-h1">A home that<br><em>actually feels</em><br>clean.</h1>
+    <p class="hero-sub">Fresh squeezed clean.™</p>
+    <p class="hero-desc">We're a small, local cleaning company that treats your home like our own — eco-friendly products, honest pricing, and care in every single corner.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-fill">Book a Clean</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-badge"><span>✦</span> Eco-Friendly</div>
+      <div class="trust-badge"><span>✦</span> 100% Satisfaction</div>
+      <div class="trust-badge"><span>✦</span> 5-Star Rated</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Residential Cleaning</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Deep Cleans</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Move In / Move Out</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Recurring Service</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Eco-Friendly Products</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Office Cleaning</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Post-Event Cleanup</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Residential Cleaning</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Deep Cleans</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Move In / Move Out</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Recurring Service</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Eco-Friendly Products</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Office Cleaning</span><span class="ticker-dot">·</span>
+    <span class="ticker-item">Post-Event Cleanup</span><span class="ticker-dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-top sr">
+    <div>
+      <div class="section-kicker">What We Offer</div>
+      <h2 class="section-title">Every clean,<br><em>done with care.</em></h2>
+    </div>
+    <p class="section-body">We're not a big franchise — we're your neighbors. No rushing, no cutting corners, just genuinely good cleaning every single time. We obsess over your baseboards so you don't have to.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card sr d1">
+      <span class="svc-icon">🏠</span>
+      <div class="svc-name">Standard Home Clean</div>
+      <p class="svc-desc">A thorough clean of kitchens, bathrooms, bedrooms, and living areas — exactly as it should be.</p>
+    </div>
+    <div class="svc-card sr d2">
+      <span class="svc-icon">✨</span>
+      <div class="svc-name">Deep Clean</div>
+      <p class="svc-desc">Behind appliances, inside cabinets, grout lines — an intensive clean that gets every last spot.</p>
+    </div>
+    <div class="svc-card sr d3">
+      <span class="svc-icon">📦</span>
+      <div class="svc-name">Move In / Move Out</div>
+      <p class="svc-desc">Start fresh or leave your old place sparkling. We'll handle the scrubbing so you can focus on moving.</p>
+    </div>
+    <div class="svc-card sr d1">
+      <span class="svc-icon">🗓️</span>
+      <div class="svc-name">Recurring Cleaning</div>
+      <p class="svc-desc">Weekly, bi-weekly, or monthly visits on your schedule with the same trusted team each time.</p>
+    </div>
+    <div class="svc-card sr d2">
+      <span class="svc-icon">🏢</span>
+      <div class="svc-name">Office Cleaning</div>
+      <p class="svc-desc">A clean, professional workspace for your team — handled after hours so nobody's interrupted.</p>
+    </div>
+    <div class="svc-card sr d3">
+      <span class="svc-icon">🎉</span>
+      <div class="svc-name">Post-Event Cleanup</div>
+      <p class="svc-desc">Party's over? We'll take care of the aftermath so you can wake up to a clean home again.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / WHY -->
+<section class="about" id="about">
+  <div class="about-visual sr">
+    <div class="about-lemon-box">🍋</div>
+    <div class="about-pill">
+      100%
+      <small>Satisfaction<br>Guaranteed</small>
+    </div>
+  </div>
+  <div>
+    <div class="section-kicker sr">Why the Lovely Lemon</div>
+    <h2 class="section-title sr">We clean like<br><em>it's our own home.</em></h2>
+    <p class="section-body sr">A lot of companies send strangers with harsh chemicals and a timer. That's not us — we're small, local, and genuinely invested in every home we care for. We're the reason your mother-in-law has nothing to say.</p>
+    <div class="features">
+      <div class="feature sr d1">
+        <div class="feature-icon">🌿</div>
+        <div>
+          <div class="feature-title">Eco-Friendly Products</div>
+          <p class="feature-desc">Safe for kids, pets, and the planet. No harsh fumes, no worries.</p>
+        </div>
+      </div>
+      <div class="feature sr d2">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <div class="feature-title">Insured & Background-Checked</div>
+          <p class="feature-desc">Every team member is vetted. Your home and family are always in safe hands.</p>
+        </div>
+      </div>
+      <div class="feature sr d3">
+        <div class="feature-icon">⏰</div>
+        <div>
+          <div class="feature-title">Always On Time</div>
+          <p class="feature-desc">We show up when we say we will — every single visit, no excuses.</p>
+        </div>
+      </div>
+      <div class="feature sr d4">
+        <div class="feature-icon">💛</div>
+        <div>
+          <div class="feature-title">Satisfaction Guaranteed</div>
+          <p class="feature-desc">Not happy with something? We'll come back and fix it — no charge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-kicker sr">How It Works</div>
+  <h2 class="section-title sr">Fresh in <em>four steps</em></h2>
+  <p class="section-body sr">Booking is fast and easy. Here's what to expect from start to sparkling — because life's too short for a dull home.</p>
+  <div class="steps">
+    <div class="step sr d1">
+      <div class="step-circle">1</div>
+      <div class="step-name">Book Online</div>
+      <p class="step-desc">Fill out a quick form with your home size and preferred date. Takes two minutes.</p>
+    </div>
+    <div class="step sr d2">
+      <div class="step-circle">2</div>
+      <div class="step-name">Get Your Quote</div>
+      <p class="step-desc">We'll confirm and send a transparent, no-surprise quote within 24 hours.</p>
+    </div>
+    <div class="step sr d3">
+      <div class="step-circle">3</div>
+      <div class="step-name">We Show Up</div>
+      <p class="step-desc">On time, with eco-friendly supplies and a team that genuinely cares.</p>
+    </div>
+    <div class="step sr d4">
+      <div class="step-circle">4</div>
+      <div class="step-name">Enjoy the Clean</div>
+      <p class="step-desc">Come home to something that actually feels — and smells — amazing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="test-top sr">
+    <div>
+      <div class="section-kicker">What Clients Say</div>
+      <h2 class="section-title">Real people,<br><em>sparkling homes.</em></h2>
+    </div>
+    <div class="test-stars-summary">
+      <span class="stars-row">★★★★★</span> Rated 5/5 by over 80 clients
+    </div>
+  </div>
+  <div class="cards">
+    <div class="tcard sr d1">
+      <span class="tcard-quote">"</span>
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"I was blown away by how thorough they were. My apartment has never looked this good — even the baseboards were spotless. This team genuinely cares about their work."</p>
+      <div class="tcard-name">Sarah M.</div>
+      <div class="tcard-role">Regular Client · Monthly Clean</div>
+    </div>
+    <div class="tcard sr d2">
+      <span class="tcard-quote">"</span>
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"Got my full deposit back thanks to them. The property manager was genuinely shocked at how clean the place was. Worth every penny."</p>
+      <div class="tcard-name">James T.</div>
+      <div class="tcard-role">Move-Out Clean</div>
+    </div>
+    <div class="tcard sr d3">
+      <span class="tcard-quote">"</span>
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-text">"So kind and efficient. I love that they use eco products — totally safe around my kids and our dog. Can't recommend them enough!"</p>
+      <div class="tcard-name">Rachel K.</div>
+      <div class="tcard-role">Bi-Weekly Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-kicker sr" style="justify-content:center;">Transparent Pricing</div>
+  <h2 class="section-title sr" style="text-align:center;">No surprises. Just <em>clean homes.</em></h2>
+  <p class="section-body sr">Starting prices below — your final quote depends on home size and any extras.</p>
+  <div class="price-cards">
+    <div class="pcard sr d1">
+      <div class="pcard-name">Standard</div>
+      <div class="pcard-price">$99</div>
+      <div class="pcard-per">starting price per visit</div>
+      <div class="pcard-hr"></div>
+      <div class="pcard-feat">Up to 3 bedrooms</div>
+      <div class="pcard-feat">Kitchen &amp; bathrooms</div>
+      <div class="pcard-feat">Dusting &amp; vacuuming</div>
+      <div class="pcard-feat">Mopping all floors</div>
+      <div class="pcard-feat">Eco-friendly products</div>
+      <a href="#contact" class="pcard-cta">Get a Quote</a>
+    </div>
+    <div class="pcard star sr d2">
+      <div class="pop-label">Most Popular</div>
+      <div class="pcard-name">Deep Clean</div>
+      <div class="pcard-price">$179</div>
+      <div class="pcard-per">starting price per visit</div>
+      <div class="pcard-hr"></div>
+      <div class="pcard-feat">Everything in Standard</div>
+      <div class="pcard-feat">Inside oven &amp; fridge</div>
+      <div class="pcard-feat">Cabinet interiors</div>
+      <div class="pcard-feat">Grout &amp; tile scrubbing</div>
+      <div class="pcard-feat">Window sills &amp; tracks</div>
+      <a href="#contact" class="pcard-cta">Get a Quote</a>
+    </div>
+    <div class="pcard sr d3">
+      <div class="pcard-name">Recurring</div>
+      <div class="pcard-price">$79</div>
+      <div class="pcard-per">per visit · bi-weekly plan</div>
+      <div class="pcard-hr"></div>
+      <div class="pcard-feat">Discounted rate always</div>
+      <div class="pcard-feat">Priority scheduling</div>
+      <div class="pcard-feat">Same trusted team</div>
+      <div class="pcard-feat">Standard service included</div>
+      <div class="pcard-feat">Cancel any time</div>
+      <a href="#contact" class="pcard-cta">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-kicker sr">Get In Touch</div>
+      <h2 class="section-title sr">Your home called.<br><em>It wants to feel lovely again.</em></h2>
+      <p class="section-body sr">Fill out the form and we'll be in touch within 24 hours. No pressure, no fine print — just a friendly conversation about getting your home fresh squeezed clean.</p>
+      <div class="contact-details">
+        <div class="cdetail sr d1">
+          <div class="cdetail-chip">Call</div>
+          <div class="cdetail-val">(555) 123-4567</div>
+        </div>
+        <div class="cdetail sr d2">
+          <div class="cdetail-chip">Email</div>
+          <div class="cdetail-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8de5e8e1e1e2cdf9e5e8e1e2fbe8e1f4e1e8e0e2e3a3eee2e0">[email&#160;protected]</a></div>
+        </div>
+        <div class="cdetail sr d3">
+          <div class="cdetail-chip">Area</div>
+          <div class="cdetail-val">Serving the local community<small>and surrounding neighborhoods</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="form sr">
+      <div class="form-row">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="Jane"></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="jane@email.com"></div>
+      <div class="fg"><label>Phone</label><input type="tel" placeholder="(555) 000-0000"></div>
+      <div class="fg">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Standard Home Clean</option>
+          <option>Deep Clean</option>
+          <option>Move In / Move Out</option>
+          <option>Recurring Cleaning</option>
+          <option>Office Cleaning</option>
+          <option>Post-Event Cleanup</option>
+        </select>
+      </div>
+      <div class="fg"><label>Tell us about your home</label><textarea placeholder="Home size, pets, specific areas, preferred dates..."></textarea></div>
+      <button class="form-submit" onclick="submitForm(this)">Send My Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">The Lovely <span>Lemon</span><br>Cleaning Co.</div>
+      <p class="footer-blurb">Fresh squeezed clean.™ One spotless home at a time — by neighbors who actually care.</p>
+      <div class="fsocials">
+        <a href="#" class="fsoc">FB</a>
+        <a href="#" class="fsoc">IG</a>
+        <a href="#" class="fsoc">GG</a>
+      </div>
+    </div>
+    <div>
+      <div class="fcol-title">Services</div>
+      <ul class="flinks">
+        <li><a href="#services">Standard Clean</a></li>
+        <li><a href="#services">Deep Clean</a></li>
+        <li><a href="#services">Move In / Out</a></li>
+        <li><a href="#services">Recurring</a></li>
+        <li><a href="#services">Office Cleaning</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fcol-title">Company</div>
+      <ul class="flinks">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Book a Clean</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 The Lovely Lemon Cleaning Co. · Fresh squeezed clean.™</div>
+    <div class="footer-zest">Made with <span>♥</span> and a little zest</div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal — threshold 0 so it works in previews/iframes too
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+
+// Form
+function submitForm(btn) {
+  btn.textContent = '✓ Request Sent!';
+  btn.style.background = '#7a9975';
+  setTimeout(() => {
+    btn.textContent = 'Send My Request →';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
