@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -340,6 +340,17 @@ nav {
   gap: 48px; align-items: end;
   margin-bottom: 72px;
 }
+.policy-note {
+  font-size: 0.9rem;
+  color: var(--brown-md);
+  line-height: 1.6;
+  padding: 16px 20px;
+  background: rgba(122, 153, 117, 0.08);
+  border-radius: 12px;
+  border-left: 3px solid var(--sage);
+  margin-top: 20px;
+  grid-column: 1 / -1;
+}
 
 .services-grid {
   display: grid;
@@ -635,6 +646,45 @@ nav {
 .pcard-feat::before { content:'✓'; color: var(--sage); font-weight:700; flex-shrink:0; font-size:0.8rem; }
 .pcard.star .pcard-feat::before { color: var(--lemon); }
 
+/* Pricing calculator */
+.calc-box {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  padding: 32px 40px;
+  background: var(--white);
+  border-radius: 20px;
+  border: 1.5px solid rgba(59,40,16,0.08);
+  text-align: left;
+}
+.calc-form .calc-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.calc-form .fg { flex: 1 1 160px; }
+.calc-form .form-submit { margin-top: 0; margin-bottom: 20px; }
+.estimate-result {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--lemon-dk);
+  padding: 16px 20px;
+  background: rgba(247,201,72,0.12);
+  border-radius: 12px;
+  border: 1px solid rgba(247,201,72,0.25);
+  display: none;
+}
+.estimate-result.visible { display: block; }
+.estimate-result small {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--brown-md);
+  display: block;
+  margin-top: 6px;
+}
+
 .pcard-cta {
   display: block; margin-top: 28px; text-align: center;
   font-family: 'Jost', sans-serif;
@@ -769,15 +819,18 @@ footer {
 @media (max-width:920px) {
   nav { padding:16px 24px; }
   .nav-links { display:none; }
+  .nav-btn { padding:12px 20px; font-size:0.78rem; }
   .hero { grid-template-columns:1fr; }
   .hero-text { padding:100px 32px 60px; }
+  .hero-h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
   .hero-visual { min-height:60vw; }
   .logo-floater img { width: min(220px, 70vw); max-width: 100%; height: auto; }
-  .spin-ring { width:260px; height:260px; }
-  .stamp { bottom:24px; right:24px; }
+  .spin-ring { width: min(260px, 65vw); height: min(260px, 65vw); }
+  .stamp { bottom:24px; right:24px; font-size:0.65rem; padding:10px 14px; }
   .services, .about, .process, .testimonials, .pricing, .contact { padding:80px 28px; }
   .services-top, .about { grid-template-columns:1fr; }
   .about-visual { display:none; }
+  .section-title { font-size: clamp(2rem, 5vw, 3.2rem); }
   .services-grid, .cards, .price-cards { grid-template-columns:1fr; }
   .steps { grid-template-columns:1fr 1fr; gap:40px; }
   .steps::before { display:none; }
@@ -786,6 +839,37 @@ footer {
   footer { padding:48px 24px 28px; }
   .footer-grid { grid-template-columns:1fr; gap:36px; }
   .test-top { flex-direction:column; align-items:flex-start; gap:12px; }
+  .pcard { padding:32px 24px; }
+  .pcard-price { font-size:2.6rem; }
+}
+@media (max-width:600px) {
+  nav { padding:14px 20px; }
+  .nav-logo img { height:36px; max-width:140px; }
+  .nav-btn { padding:11px 18px; font-size:0.75rem; min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+  .hero-text { padding:88px 24px 48px; }
+  .hero-desc { font-size:0.95rem; }
+  .hero-btns { flex-direction:column; }
+  .btn-fill, .btn-outline { width:100%; justify-content:center; min-height:48px; }
+  .hero-trust { flex-direction:column; gap:12px; }
+  .section-kicker { font-size:0.68rem; }
+  .section-title { font-size: clamp(1.75rem, 7vw, 2.5rem); line-height:1.15; }
+  .section-body { font-size:0.95rem; }
+  .services, .about, .process, .testimonials, .pricing, .contact { padding:64px 20px; }
+  .svc-card, .feature, .tcard, .pcard { padding:24px 20px; }
+  .steps { grid-template-columns:1fr; gap:32px; }
+  .step { padding:0; }
+  .price-cards { gap:16px; }
+  .policy-note { font-size:0.85rem; padding:14px 18px; }
+  .calc-box { padding:24px 20px; }
+  .calc-row { flex-direction:column; gap:12px; }
+  .calc-row .fg { flex:1 1 100%; }
+  .calc-form select { min-height:48px; font-size:16px; }
+  #calc-btn { width:100%; min-height:48px; }
+  .estimate-result { font-size:1.25rem; padding:14px 18px; }
+  .form-submit { width:100%; min-height:48px; }
+  footer { padding:40px 20px 24px; }
+  .footer-grid { gap:28px; padding-bottom:36px; }
+  .footer-brand { font-size:1.2rem; }
 }
 </style>
 </head>
@@ -827,7 +911,7 @@ footer {
     <div class="hero-kicker">Locally Owned · Fully Insured</div>
     <h1 class="hero-h1">A home that<br><em>actually feels</em><br>clean.</h1>
     <p class="hero-sub">Fresh squeezed clean.™</p>
-    <p class="hero-desc">We're a small, local cleaning company that treats your home like our own — eco-friendly products, honest pricing, and care in every single corner.</p>
+    <p class="hero-desc">Small team, same faces. We use plant-based products you could practically eat (please don’t), and we’ll vacuum under the couch and behind the fridge when you’ve pulled them out — we don’t move heavy furniture, but we’re happy to clean behind it.</p>
     <div class="hero-btns">
       <a href="#contact" class="btn-fill">Book a Clean</a>
       <a href="#services" class="btn-outline">Our Services</a>
@@ -867,7 +951,8 @@ footer {
       <div class="section-kicker">What We Offer</div>
       <h2 class="section-title">Every clean,<br><em>done with care.</em></h2>
     </div>
-    <p class="section-body">We're not a big franchise — we're your neighbors. No rushing, no cutting corners, just genuinely good cleaning every single time. We obsess over your baseboards so you don't have to.</p>
+    <p class="section-body">No franchises, no rotating crews. We aim for the same team each visit when we can, and we’re the kind of picky that notices the dust line on the ceiling fan. Baseboards, light switches, under the toilet rim — we actually look.</p>
+    <p class="policy-note"><strong>Heavy stuff:</strong> We don’t move furniture or appliances (safety and your floors). If you pull the couch or fridge out before we come, we’ll happily clean behind them.</p>
   </div>
   <div class="services-grid">
     <div class="svc-card sr d1">
@@ -878,7 +963,7 @@ footer {
     <div class="svc-card sr d2">
       <span class="svc-icon">✨</span>
       <div class="svc-name">Deep Clean</div>
-      <p class="svc-desc">Behind appliances, inside cabinets, grout lines — an intensive clean that gets every last spot.</p>
+      <p class="svc-desc">Behind appliances — they move them, we clean behind them — plus inside cabinets, grout lines, and every last spot.</p>
     </div>
     <div class="svc-card sr d3">
       <span class="svc-icon">📦</span>
@@ -888,7 +973,7 @@ footer {
     <div class="svc-card sr d1">
       <span class="svc-icon">🗓️</span>
       <div class="svc-name">Recurring Cleaning</div>
-      <p class="svc-desc">Weekly, bi-weekly, or monthly visits on your schedule with the same trusted team each time.</p>
+      <p class="svc-desc">Weekly, bi-weekly, or monthly visits on your schedule. Same team when we can, so you’re not greeting strangers every time.</p>
     </div>
     <div class="svc-card sr d2">
       <span class="svc-icon">🏢</span>
@@ -913,36 +998,36 @@ footer {
     </div>
   </div>
   <div>
-    <div class="section-kicker sr">Why the Lovely Lemon</div>
-    <h2 class="section-title sr">We clean like<br><em>it's our own home.</em></h2>
-    <p class="section-body sr">A lot of companies send strangers with harsh chemicals and a timer. That's not us — we're small, local, and genuinely invested in every home we care for. We're the reason your mother-in-law has nothing to say.</p>
+    <div class="section-kicker sr">Why us</div>
+    <h2 class="section-title sr">We clean like<br><em>it’s our own home.</em></h2>
+    <p class="section-body sr">We started this because we got tired of cleaning companies that left streaks and excuses. Now we run the kind of operation we’d want in our own homes: same crew, real supplies (Branch Basics, Method, or your preference), and a guarantee that if something’s not right, we’ll fix it. Your mother-in-law can still find something to say — but it won’t be the floors.</p>
     <div class="features">
       <div class="feature sr d1">
         <div class="feature-icon">🌿</div>
         <div>
           <div class="feature-title">Eco-Friendly Products</div>
-          <p class="feature-desc">Safe for kids, pets, and the planet. No harsh fumes, no worries.</p>
+          <p class="feature-desc">We use Branch Basics, Method, or whatever you prefer. No bleach smell, no “what did they spray?”</p>
         </div>
       </div>
       <div class="feature sr d2">
         <div class="feature-icon">🔒</div>
         <div>
           <div class="feature-title">Insured & Background-Checked</div>
-          <p class="feature-desc">Every team member is vetted. Your home and family are always in safe hands.</p>
+          <p class="feature-desc">Background checks, insured. We’re in your space — we take that seriously.</p>
         </div>
       </div>
       <div class="feature sr d3">
         <div class="feature-icon">⏰</div>
         <div>
           <div class="feature-title">Always On Time</div>
-          <p class="feature-desc">We show up when we say we will — every single visit, no excuses.</p>
+          <p class="feature-desc">We text when we’re on the way. If we’re running late, you’ll know before you wonder.</p>
         </div>
       </div>
       <div class="feature sr d4">
         <div class="feature-icon">💛</div>
         <div>
           <div class="feature-title">Satisfaction Guaranteed</div>
-          <p class="feature-desc">Not happy with something? We'll come back and fix it — no charge.</p>
+          <p class="feature-desc">Missed a spot? Tell us. We’ll redo it — no extra charge, no “that’s normal wear.”</p>
         </div>
       </div>
     </div>
@@ -953,27 +1038,27 @@ footer {
 <section class="process" id="process">
   <div class="section-kicker sr">How It Works</div>
   <h2 class="section-title sr">Fresh in <em>four steps</em></h2>
-  <p class="section-body sr">Booking is fast and easy. Here's what to expect from start to sparkling — because life's too short for a dull home.</p>
+      <p class="section-body sr">No apps, no subscriptions. You tell us what you need, we send a real quote (usually same day), and we show up. That’s it.</p>
   <div class="steps">
     <div class="step sr d1">
       <div class="step-circle">1</div>
       <div class="step-name">Book Online</div>
-      <p class="step-desc">Fill out a quick form with your home size and preferred date. Takes two minutes.</p>
+      <p class="step-desc">Size, frequency, any trouble spots (cat hair, post-renovation dust). We’ll read it and get back to you.</p>
     </div>
     <div class="step sr d2">
       <div class="step-circle">2</div>
       <div class="step-name">Get Your Quote</div>
-      <p class="step-desc">We'll confirm and send a transparent, no-surprise quote within 24 hours.</p>
+      <p class="step-desc">We’ll text or email a flat quote. No “add-ons” that magically appear later.</p>
     </div>
     <div class="step sr d3">
       <div class="step-circle">3</div>
       <div class="step-name">We Show Up</div>
-      <p class="step-desc">On time, with eco-friendly supplies and a team that genuinely cares.</p>
+      <p class="step-desc">Same crew when we can, our own supplies unless you want us to use yours.</p>
     </div>
     <div class="step sr d4">
       <div class="step-circle">4</div>
       <div class="step-name">Enjoy the Clean</div>
-      <p class="step-desc">Come home to something that actually feels — and smells — amazing.</p>
+      <p class="step-desc">Walk in, take a breath, and forget we were even there (except that everything’s clean).</p>
     </div>
   </div>
 </section>
@@ -982,34 +1067,34 @@ footer {
 <section class="testimonials" id="reviews">
   <div class="test-top sr">
     <div>
-      <div class="section-kicker">What Clients Say</div>
+      <div class="section-kicker">What clients say</div>
       <h2 class="section-title">Real people,<br><em>sparkling homes.</em></h2>
     </div>
     <div class="test-stars-summary">
-      <span class="stars-row">★★★★★</span> Rated 5/5 by over 80 clients
+      <span class="stars-row">★★★★★</span> 5 stars across Google &amp; word of mouth
     </div>
   </div>
   <div class="cards">
     <div class="tcard sr d1">
       <span class="tcard-quote">"</span>
       <div class="tcard-stars">★★★★★</div>
-      <p class="tcard-text">"I was blown away by how thorough they were. My apartment has never looked this good — even the baseboards were spotless. This team genuinely cares about their work."</p>
+      <p class="tcard-text">"They got the gunk out of my shower grout I thought was permanent. I didn’t even ask — they just did it. Now I actually look forward to the day they come."</p>
       <div class="tcard-name">Sarah M.</div>
-      <div class="tcard-role">Regular Client · Monthly Clean</div>
+      <div class="tcard-role">Monthly · 2-bed condo</div>
     </div>
     <div class="tcard sr d2">
       <span class="tcard-quote">"</span>
       <div class="tcard-stars">★★★★★</div>
-      <p class="tcard-text">"Got my full deposit back thanks to them. The property manager was genuinely shocked at how clean the place was. Worth every penny."</p>
+      <p class="tcard-text">"Landlord did the walk-through and said he’s never seen a move-out that clean. I’m pretty sure they looked inside the oven. Deposit was back in full."</p>
       <div class="tcard-name">James T.</div>
-      <div class="tcard-role">Move-Out Clean</div>
+      <div class="tcard-role">One-time move-out</div>
     </div>
     <div class="tcard sr d3">
       <span class="tcard-quote">"</span>
       <div class="tcard-stars">★★★★★</div>
-      <p class="tcard-text">"So kind and efficient. I love that they use eco products — totally safe around my kids and our dog. Can't recommend them enough!"</p>
+      <p class="tcard-text">"Two kids and a golden retriever. I was nervous about chemicals — they brought their own green stuff and the house still smells like nothing, in a good way. They’re just nice people."</p>
       <div class="tcard-name">Rachel K.</div>
-      <div class="tcard-role">Bi-Weekly Client</div>
+      <div class="tcard-role">Bi-weekly · 4-bed house</div>
     </div>
   </div>
 </section>
@@ -1018,7 +1103,45 @@ footer {
 <section class="pricing" id="pricing">
   <div class="section-kicker sr" style="justify-content:center;">Transparent Pricing</div>
   <h2 class="section-title sr" style="text-align:center;">No surprises. Just <em>clean homes.</em></h2>
-  <p class="section-body sr">Starting prices below — your final quote depends on home size and any extras.</p>
+  <p class="section-body sr">Rough numbers below. Your real quote depends on square footage, bathrooms, and what you want done — we’ll spell it out before you commit.</p>
+
+  <div class="calc-box sr">
+    <div class="section-kicker" style="justify-content:center; margin-bottom:12px;">Estimate your cost</div>
+    <p class="section-body" style="margin-bottom:24px; font-size:0.95rem;">Ballpark only — we’ll give you a real number once we know your place and what you need.</p>
+    <div class="calc-form">
+      <div class="calc-row">
+        <div class="fg">
+          <label for="calc-size">Home size</label>
+          <select id="calc-size">
+            <option value="studio">Studio / 1 bed</option>
+            <option value="2bed">2 bedrooms</option>
+            <option value="3bed" selected>3–4 bedrooms</option>
+            <option value="5bed">5+ bedrooms</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="calc-freq">Frequency</label>
+          <select id="calc-freq">
+            <option value="once">One-time</option>
+            <option value="weekly">Weekly</option>
+            <option value="biweekly" selected>Bi-weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label for="calc-service">Service</label>
+          <select id="calc-service">
+            <option value="standard" selected>Standard</option>
+            <option value="deep">Deep clean</option>
+            <option value="move">Move in / out</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" class="form-submit" id="calc-btn">Get estimate</button>
+      <div id="estimate-result" class="estimate-result" aria-live="polite"></div>
+    </div>
+  </div>
+
   <div class="price-cards">
     <div class="pcard sr d1">
       <div class="pcard-name">Standard</div>
@@ -1066,7 +1189,7 @@ footer {
     <div>
       <div class="section-kicker sr">Get In Touch</div>
       <h2 class="section-title sr">Your home called.<br><em>It wants to feel lovely again.</em></h2>
-      <p class="section-body sr">Fill out the form and we'll be in touch within 24 hours. No pressure, no fine print — just a friendly conversation about getting your home fresh squeezed clean.</p>
+      <p class="section-body sr">Send us the form and we’ll get back to you (usually same day). No bots, no “we’ll have someone call you in 3–5 business days.” Real reply, real quote.</p>
       <div class="contact-details">
         <div class="cdetail sr d1">
           <div class="cdetail-chip">Call</div>
@@ -1076,10 +1199,10 @@ footer {
           <div class="cdetail-chip">Email</div>
           <div class="cdetail-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8de5e8e1e1e2cdf9e5e8e1e2fbe8e1f4e1e8e0e2e3a3eee2e0">[email&#160;protected]</a></div>
         </div>
-        <div class="cdetail sr d3">
-          <div class="cdetail-chip">Area</div>
-          <div class="cdetail-val">Serving the local community<small>and surrounding neighborhoods</small></div>
-        </div>
+      <div class="cdetail sr d3">
+        <div class="cdetail-chip">Area</div>
+        <div class="cdetail-val">Local &amp; nearby<small>Tell us your zip — we’ll say yes or no straight up</small></div>
+      </div>
       </div>
     </div>
     <div class="form sr">
@@ -1101,8 +1224,8 @@ footer {
           <option>Post-Event Cleanup</option>
         </select>
       </div>
-      <div class="fg"><label>Tell us about your home</label><textarea placeholder="Home size, pets, specific areas, preferred dates..."></textarea></div>
-      <button class="form-submit" onclick="submitForm(this)">Send My Request →</button>
+      <div class="fg"><label>What’s the situation?</label><textarea placeholder="Rough size, pets, anything driving you crazy (sticky floors, post-reno dust…), and when you’d like us in."></textarea></div>
+      <button class="form-submit" onclick="submitForm(this)">Send it — I’ll reply soon</button>
     </div>
   </div>
 </section>
@@ -1112,7 +1235,7 @@ footer {
   <div class="footer-grid">
     <div>
       <div class="footer-brand">The Lovely <span>Lemon</span><br>Cleaning Co.</div>
-      <p class="footer-blurb">Fresh squeezed clean.™ One spotless home at a time — by neighbors who actually care.</p>
+      <p class="footer-blurb">Fresh squeezed clean.™ We’re small on purpose: same people, same standards, no corporate playbook.</p>
       <div class="fsocials">
         <a href="#" class="fsoc">FB</a>
         <a href="#" class="fsoc">IG</a>
@@ -1161,6 +1284,25 @@ function submitForm(btn) {
     btn.style.background = '';
   }, 3000);
 }
+
+// Pricing calculator (estimate only — final quote after contact)
+const baseRanges = { studio: [79, 99], '2bed': [99, 129], '3bed': [129, 179], '5bed': [179, 249] };
+const serviceAdd = { standard: 0, deep: 50, move: 60 };
+const freqMult = { once: 1, weekly: 0.85, biweekly: 0.9, monthly: 0.95 };
+document.getElementById('calc-btn').addEventListener('click', function() {
+  const size = document.getElementById('calc-size').value;
+  const freq = document.getElementById('calc-freq').value;
+  const service = document.getElementById('calc-service').value;
+  let [lo, hi] = baseRanges[size] || baseRanges['3bed'];
+  lo += serviceAdd[service] || 0;
+  hi += serviceAdd[service] || 0;
+  const mult = freqMult[freq] || 1;
+  lo = Math.round(lo * mult);
+  hi = Math.round(hi * mult);
+  const el = document.getElementById('estimate-result');
+  el.innerHTML = 'Roughly <strong>$' + lo + ' – $' + hi + '</strong> per visit<small>We’ll give you a real number after you tell us your place and what you need.</small>';
+  el.classList.add('visible');
+});
 </script>
 </body>
 </html>
